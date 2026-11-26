@@ -32,7 +32,9 @@ function outputDirectory(): string {
 
 // The gate checks the file is 1 to 30 characters of UTF-8 text, not only
 // white space, so check the word before writing it, and fail loudly rather
-// than hand in a word the gate would score 0.
+// than hand in a word the gate would score 0. A word with a space in it is
+// two words, not one, so spaces are refused too — the judge reads exactly
+// one word, and "Roboot" is one word, six letters, no spaces, no punctuation.
 function checkWord(word: string): void {
   if (word.trim().length === 0) throw new Error('the word is empty');
   if (word.length > 30) throw new Error(`the word is ${word.length} characters, over the 30 limit`);
